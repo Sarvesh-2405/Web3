@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenith Browser</title>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+
+<body>
+  <!-- Custom Title Bar -->
+  <div class="title-bar">
+    <div class="title-bar-left">
+      <img src="./assets/zenith-icon.svg" alt="Zenith" class="app-icon">
+      <span class="app-title">Zenith</span>
+    </div>
+    <div class="title-bar-right">
+      <button class="window-button minimize" id="minimize-btn">−</button>
+      <button class="window-button maximize" id="maximize-btn">□</button>
+      <button class="window-button close" id="close-btn">×</button>
+    </div>
+  </div>
+
+  <!-- Main Browser Container -->
+  <div class="browser-container">
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+      <div class="nav-controls">
+        <button class="nav-button" id="back-btn" title="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button class="nav-button" id="forward-btn" title="Forward">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <button class="nav-button" id="reload-btn" title="Reload">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+          </svg>
+        </button>
+        <button class="nav-button" id="home-btn" title="Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Address Bar -->
+      <div class="address-bar">
+        <div class="address-bar-left">
+          <span class="lock-icon" id="lock-icon">🔒</span>
+        </div>
+        <input type="text" class="url-input" id="url-input" placeholder="Search or enter website name"
+          autocomplete="off">
+        <div class="address-bar-right">
+          <button class="privacy-shield" id="privacy-shield" title="Privacy Shield">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+            </svg>
+            <span class="blocked-count" id="blocked-count">0</span>
+          </button>
+          <button class="rewards-button" id="rewards-btn" title="Rewards Dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- Web Content (webview will be injected here) -->
+      <div class="webview-container" id="webview-container">
+        <webview id="webview" src="https://www.google.com" style="width:100%; height:100%" partition="persist:zenith"
+          allowpopups></webview>
+      </div>
+
+      <!-- Rewards Sidebar (hidden by default) -->
+      <div class="rewards-sidebar" id="rewards-sidebar">
+        <div class="sidebar-header">
+          <h2>Rewards Dashboard</h2>
+          <button class="close-sidebar" id="close-sidebar">×</button>
+        </div>
+
+        <div class="rewards-content">
+          <div class="points-display">
+            <div class="points-label">Total Points</div>
+            <div class="points-value" id="total-points">0</div>
+            <div class="points-subtitle">ZEN Tokens</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Ads Blocked</div>
+              <div class="stat-value" id="ads-blocked">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Trackers Blocked</div>
+              <div class="stat-value" id="trackers-blocked">0</div>
+            </div>
+          </div>
+
+          <div class="rewards-history">
+            <h3>Recent Activity</h3>
+            <div class="history-list" id="history-list">
+              <!-- History items will be inserted here -->
+            </div>
+          </div>
+
+          <div class="wallet-section">
+            <h3>Wallet</h3>
+            <div class="wallet-info">
+              <div class="wallet-address" id="wallet-address">Loading...</div>
+              <button class="btn-primary" id="view-wallet-btn">View Wallet Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zenith-Safe Ad Notification -->
+    <div class="zenith-ad-container" id="zenith-ad-container"></div>
+  </div>
+
+  <script type="module" src="./index.ts"></script>
+</body>
+
+</html>
